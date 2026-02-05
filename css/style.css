@@ -1,0 +1,401 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 状态显示区 */
+.status-display {
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    font-size: 72px;
+    font-weight: bold;
+    color: #667eea;
+    animation: pulse 1s ease-in-out;
+}
+
+.status-message {
+    font-size: 24px;
+    color: #764ba2;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 场地容器 */
+.court-container {
+    margin-bottom: 30px;
+}
+
+/* 场地Grid布局 */
+.court {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 3;
+}
+
+.court-cell {
+    background: #f5f5f5;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    transition: all 0.3s ease;
+    cursor: default;
+    position: relative;
+}
+
+.court-cell .position-label {
+    user-select: none;
+}
+
+/* 高亮状态 */
+.court-cell.active {
+    background: #FFD700;
+    border-color: #FFA500;
+    border-width: 5px;
+    color: #333;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    animation: blink 0.5s ease-in-out infinite;
+}
+
+/* 闪烁动画 */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.player-position {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 18px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.btn-secondary {
+    background: #ffa500;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #ff8c00;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-success {
+    background: #27ae60;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-success:hover {
+    background: #229954;
+}
+
+/* 设置面板 */
+.settings-panel {
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.settings-header:hover {
+    background: #e9ecef;
+}
+
+.settings-header h2 {
+    font-size: 20px;
+    color: #667eea;
+}
+
+.toggle-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.settings-header.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.settings-content {
+    margin-top: 20px;
+    max-height: 2000px;
+    overflow-y: auto;
+    transition: max-height 0.3s ease;
+}
+
+.settings-content.collapsed {
+    max-height: 0;
+    margin-top: 0;
+}
+
+.setting-group {
+    margin-bottom: 20px;
+}
+
+.settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.settings-row .setting-group {
+    margin-bottom: 0;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.range-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-field-small {
+    width: 80px;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.input-field-small:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 响应式设计 - iPad竖屏 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .court {
+        max-width: 100%;
+    }
+
+    .court-cell {
+        font-size: 20px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    .countdown {
+        font-size: 60px;
+    }
+
+    .status-message {
+        font-size: 20px;
+    }
+}
+
+/* 响应式设计 - iPad横屏 */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+    .container {
+        max-width: 90%;
+    }
+
+    .court {
+        max-width: 400px;
+    }
+}
+
+/* 响应式设计 - 小屏幕 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .progress-info {
+        font-size: 14px;
+        gap: 10px;
+    }
+
+    .court-cell {
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .countdown {
+        font-size: 48px;
+    }
+
+    .status-message {
+        font-size: 18px;
+    }
+}
